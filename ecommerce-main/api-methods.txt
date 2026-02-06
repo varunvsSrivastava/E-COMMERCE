@@ -1,0 +1,186 @@
+Register User
+Method: POST
+URL: http://localhost:3000/api/v1/user/register
+{
+  "name": "Abc New",
+  "email": "abc@gmail.com",
+  "password": "password123"
+}
+
+
+Login User
+Method: POST
+URL: http://localhost:3000/api/v1/user/login
+{
+  "email": "abc@gmail.com",
+  "password": "password123"
+}
+
+
+Get User Info (Protected)
+Method: GET
+URL: http://localhost:3000/api/v1/user/get-user-info
+Headers: Authorization: Bearer <token>
+
+
+Verify Email
+Method: GET
+URL: http://localhost:3000/api/v1/user/:userId/verify/:verificationToken
+(Tokens sent via email after registration)
+
+
+Send Reset Password Link
+Method: POST
+URL: http://localhost:3000/api/v1/user/reset-password
+{
+  "email": "asd@gmail.com"
+}
+
+
+Verify Reset Password Link
+Method: GET
+URL: http://localhost:3000/api/v1/user/reset-password/:userId/:verificationToken
+
+
+Reset Password
+Method: POST
+URL: http://localhost:3000/api/v1/user/reset-password/:userId/:verificationToken
+
+
+Apply for Seller (Protected)
+Method: POST
+URL: http://localhost:3000/api/v1/user/apply-for-seller
+Headers: Authorization: Bearer <token>
+{
+  "firstName": "Varun",
+  "lastName": "Seller",
+  "phone": "1234567890",
+  "email": "varun@gmail.com",
+  "website": "https://myshop.com",
+  "address": "123 Main St"
+}
+
+
+Get All Notifications (Protected)
+Method: GET
+URL: http://localhost:3000/api/v1/user/get-all-notifications
+Headers: Authorization: Bearer <token>
+
+
+Mark All Notifications Read (Protected)
+Method: GET
+URL: http://localhost:3000/api/v1/user/mark-all-read
+Headers: Authorization: Bearer <token>
+
+
+Delete All Notifications (Protected)
+Method: GET
+URL: http://localhost:3000/api/v1/user/delete-all-notifications
+Headers: Authorization: Bearer <token>
+
+
+Get All Products
+Method: GET
+URL: http://localhost:3000/api/v1/user/get-all-products
+
+
+Get Single Product
+Method: GET
+URL: http://localhost:3000/api/v1/user/products/:productId
+
+
+Create Order (Protected)
+Method: POST
+URL: http://localhost:3000/api/v1/user/order
+Headers: Authorization: Bearer <token>
+
+
+Seller APIs (/seller) - Requires seller role
+
+Add Product (Protected)
+Method: POST
+URL: http://localhost:3000/api/v1/seller/add-product
+Headers: Authorization: Bearer <token>
+{
+  "name": "Product Name",
+  "description": "Product description",
+  "category": "Electronics",
+  "imageUrl": "https://example.com/image.jpg",
+  "price": "99.99",
+  "count": 10
+}
+
+
+Get Seller Products (Protected)
+Method: GET
+URL: http://localhost:3000/api/v1/seller/get-all-seller-products
+Headers: Authorization: Bearer <token>
+
+
+Delete Product (Protected)
+Method: POST
+URL: http://localhost:3000/api/v1/seller/delete-product
+Headers: Authorization: Bearer <token>
+{
+  "productId": "product_id_here"
+}
+
+
+Edit Product (Protected)
+Method: POST
+URL: http://localhost:3000/api/v1/seller/edit-product
+Headers: Authorization: Bearer <token>
+{
+  "productId": "product_id_here",
+  "productData": {
+    "name": "Updated Name",
+    "price": "149.99"
+  }
+}
+
+
+Get Seller Orders (Protected)
+Method: GET
+URL: http://localhost:3000/api/v1/seller/get-seller-orders
+Headers: Authorization: Bearer <token>
+Note: Currently returns empty array
+
+
+Admin APIs (/admin) - Requires admin role
+
+
+Get All Sellers (Protected)
+Method: GET
+URL: http://localhost:3000/api/v1/admin/get-all-sellers
+Headers: Authorization: Bearer <token>
+
+
+Get All Users (Protected)
+Method: GET
+URL: http://localhost:3000/api/v1/admin/get-all-users
+Headers: Authorization: Bearer <token>
+
+
+Change Account Status (Protected)
+Method: POST
+URL: http://localhost:3000/api/v1/admin/change-account-status
+Headers: Authorization: Bearer <token>
+{
+  "sellerId": "seller_id_here",
+  "status": "approved"
+}
+
+
+Delete Product (Protected)
+Method: POST
+URL: http://localhost:3000/api/v1/admin/delete-product
+Headers: Authorization: Bearer <token>
+{
+  "productId": "product_id_here"
+}
+
+
+Ping Admin Route (Protected)
+Method: GET
+URL: http://localhost:3000/api/v1/admin/ping
+Headers: Authorization: Bearer <token>
